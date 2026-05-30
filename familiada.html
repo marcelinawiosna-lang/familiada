@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Familiada</title>
+
+<style>
+
+body{
+    background:black;
+    color:white;
+    font-family:Arial;
+    text-align:center;
+}
+
+h1{
+    font-size:60px;
+}
+
+#question{
+    font-size:40px;
+    margin-bottom:40px;
+}
+
+.board{
+    width:70%;
+    margin:auto;
+}
+
+.answer{
+    background:rgb(0, 0, 0);
+    margin:10px;
+    padding:20px;
+    border-radius:10px;
+    font-size:35px;
+    color:rgb(255, 255, 255);
+}
+
+.hidden{
+    color:rgb(0, 0, 0);
+}
+
+.red{
+    background:red;
+    color:white;
+}
+
+.scoreboard{
+    display:flex;
+    justify-content:space-around;
+    margin-top:40px;
+    font-size:35px;
+}
+
+.errors{
+    display:flex;
+    justify-content:space-around;
+    margin-top:30px;
+    font-size:70px;
+    color:red;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>FAMILIADA</h1>
+
+<h2 id="question"></h2>
+
+<div class="board">
+
+<div class="answer hidden" id="a1">1</div>
+<div class="answer hidden" id="a2">2</div>
+<div class="answer hidden" id="a3">3</div>
+<div class="answer hidden" id="a4">4</div>
+<div class="answer hidden" id="a5">5</div>
+
+</div>
+
+<div class="scoreboard">
+
+<div>
+DREAM TEAM<br>
+<span id="leftScore">0</span>
+</div>
+
+<div>
+PIĘKNI I MŁODDZI<br>
+<span id="rightScore">0</span>
+</div>
+
+</div>
+
+<div class="errors">
+
+<div id="leftErrors"></div>
+<div id="rightErrors"></div>
+
+</div>
+
+<script>
+
+let currentQuestion = 0;
+
+let questions = [
+
+{
+question:"Jakie są największe zalety Jerzego Kowalskiego?",
+answers:[
+"Rodzinny - 25",
+"Uczciwy - 20",
+"Troskliwy - 15",
+"Szczery - 10",
+"Kochający (wszystkie wnuczki i wnuki) - 5"
+]
+},
+
+{
+question:"Jakie są najważniejsze konstrukcje wybudowane przez Jerzego Kowalskiego?",
+answers:[
+"NOSPR-Katowice - 25",
+"Muzeum II wojny światowej- Gdańsk - 20",
+"Centrum Nauki Kopernik- Warszawa - 15",
+"Daewoo/Warsow Trade Tower- Warszawa - 10",
+"Forum Gdańsk- Radunia Gdańsk - 5"
+]
+},
+
+{
+question:"Jakie są ulubine dania Jezrzego Kowalskiego?",
+answers:[
+"Schabowy z kością - 25",
+"Karp - 20",
+"Pierogi - 15",
+"Rosół - 10",
+"Gołąbki bez ryżu - 5"
+]
+},
+
+{
+question:"Jakie są ulubione sporty Jerzego Kowalskiego?",
+answers:[
+"Piłka nożna - 25",
+"Siatkówka - 20",
+"Skoki narciarskie - 15",
+"Piłka ręczna - 10",
+"Kolarstwo - 5"
+]
+},
+
+{
+question:"Jakie są ulubione kluby piłkarskie Jerzego Kowalskiego?",
+answers:[
+"Legi Warszawa - 25",
+"Górnik zabrze - 20",
+"Widzew Łódź - 15",
+"Jagielonia Białystok - 10",
+"Wisła płock - 5"
+]
+},
+
+{
+question:"Jakie są ulubine ciasta i desery Jerzego Kowalskiego?",
+answers:[
+"Tort - 25",
+"Szarlotka z lodami - 20",
+"Sękacz - 15",
+"Sernik - 10",
+"Chlapaki na ciepło z pudrem - 5"
+]
+}
+
+];
+
+function loadQuestion(){
+
+    document.getElementById("question").innerHTML =
+    questions[currentQuestion].question;
+
+    for(let i=1;i<=5;i++){
+
+        let answer = document.getElementById("a"+i);
+
+        answer.innerHTML =
+        questions[currentQuestion].answers[i-1];
+
+        answer.classList.add("hidden");
+        answer.classList.remove("red");
+    }
+
+    document.getElementById("leftErrors").innerHTML = "";
+    document.getElementById("rightErrors").innerHTML = "";
+}
+
+loadQuestion();
+
+document.addEventListener("keydown", function(event){
+
+    let key = event.key.toLowerCase();
+
+    // ODSŁANIANIE
+    if(key >= "1" && key <= "5"){
+
+        document
+        .getElementById("a"+key)
+        .classList
+        .remove("hidden");
+    }
+
+    // LEWI +5
+    if(key === "l"){
+
+        let score =
+        document.getElementById("leftScore");
+
+        score.innerHTML =
+        Number(score.innerHTML) + 5;
+    }
+
+    // PRAWI +5
+    if(key === "p"){
+
+        let score =
+        document.getElementById("rightScore");
+
+        score.innerHTML =
+        Number(score.innerHTML) + 5;
+    }
+
+    // BŁĘDY LEWI
+    if(key === "x"){
+        document.getElementById("leftErrors").innerHTML += "❌";
+
+    }
+
+    // BŁĘDY PRAWI
+    if(key === "d"){
+        document.getElementById("rightErrors").innerHTML += "❌";
+    }
+
+
+    // ODKRYJ RESZTĘ NA CZERWONO
+    if(key === "r"){
+
+        for(let i=1;i<=5;i++){
+
+            let answer =
+            document.getElementById("a"+i);
+
+            if(answer.classList.contains("hidden")){
+
+                answer.classList.remove("hidden");
+                answer.classList.add("red");
+            }
+        }
+    }
+
+    // NASTĘPNE PYTANIE
+    if(key === "n"){
+
+        currentQuestion++;
+
+        if(currentQuestion >= questions.length){
+            currentQuestion = 0;
+        }
+
+        loadQuestion();
+    }
+
+});
+
+</script>
+
+</body>
+</html>
